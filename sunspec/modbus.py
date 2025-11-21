@@ -17,10 +17,10 @@ client = ModbusSerialClient(
 )
 # Connect to the device
 client.connect()
-count = 4
+count = 313
 modbus_max_count = 125
-addr = 40069
-c_list = 'buffer = ['
+addr = 40000
+c_list = '#include <stdint.h>\nconst uint16_t  buffer[] = {'
 while count > 0:
     tmp_count = count
     if (tmp_count > 125):
@@ -35,7 +35,8 @@ while count > 0:
             # tmp_list= struct.unpack('>BB',struct.pack('>H', reg))
             # for temp in tmp_list:
             c_list += f"{hex(reg)}, "
-c_list+= ']\n'
+    
+c_list+= '};\n'
 f = open ("c_list_file.h", 'a')
 f.write(c_list)
 f.close()
