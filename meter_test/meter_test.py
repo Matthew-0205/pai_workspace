@@ -64,7 +64,7 @@ frequency_file.write("s_n, PDI194Z, ADW300N, ADL200N, ADL400N, SDM630MCT\n")
 frequency_file.close()
 
 while True:
-    voltage_a_s = f'{s_n},{datetime.now()},{datetime.now()},'
+    voltage_a_s = f'{s_n},{datetime.now()},'
     for meter_name, meter in meters.items():
         voltage_a_s += f'{meter.read_voltage_a()},'
     voltage_a_s = voltage_a_s.rstrip(',')

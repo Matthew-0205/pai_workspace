@@ -18,7 +18,7 @@ client = ModbusSerialClient(
 # Connect to the device
 client.connect()
 start_time = time.perf_counter()
-result = client.read_holding_registers(address = 0x0000, count = 1,slave = 1)
+result = client.read_holding_registers(address = 0x1000, count = 1,device_id = 1)
 # result = client.write_register(address=0x07D1, value=2, slave=1)
 end_time = time.perf_counter()
 

@@ -15,7 +15,7 @@ def hold_reg_to_uint32(register0, register1) -> float:
     return struct.unpack(">I", struct.pack('>HH', register0, register1))[0]
 
 def hold_reg_to_int16(register) -> float:
-    return struct.unpack(">h", register)[0]
+    return struct.unpack(">h", struct.pack(">H", register))[0]
 
 def hold_reg_to_int32(register0, register1) -> float:
     return struct.unpack(">i", struct.pack('>HH', register0, register1))[0]
